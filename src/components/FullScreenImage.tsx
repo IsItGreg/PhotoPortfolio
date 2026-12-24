@@ -127,6 +127,8 @@ export const FullScreenImage = ({
           <img
             key={attempt}
             src={fullSrc}
+            data-gsme-photo={loaded && !failed ? image.yearFilename : undefined}
+            data-gsme-item=""
             srcSet={srcSet}
             sizes={`${width}px`}
             width={asset?.width}

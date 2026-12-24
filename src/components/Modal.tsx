@@ -40,6 +40,7 @@ const Modal = ({ isOpen, onClose, children, title }: ModalProps) => {
       <div
         className="relative w-full max-w-xs md:max-w-sm bg-yellow-200 p-6 shadow-xl animate-fade-in transform rotate-1 rounded-sm aspect-square"
         role="dialog"
+        data-gsme-about=""
         aria-modal="true"
       >
         <button

@@ -22,7 +22,7 @@ type Photo = {
 
 const PHOTO_BASE_SIZE = 5;
 
-type PhotoCardProps = { url: string; aspectRatio: number; requested: boolean };
+type PhotoCardProps = { url: string; aspectRatio: number; requested: boolean; onMesh: (mesh: THREE.Mesh | null) => void };
 
 class PhotoLoadBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -37,7 +37,7 @@ class PhotoLoadBoundary extends Component<
   }
 }
 
-const PhotoCard = ({ url, aspectRatio, requested }: PhotoCardProps) => {
+const PhotoCard = ({ url, aspectRatio, requested, onMesh }: PhotoCardProps) => {
   const width =
     aspectRatio >= 1 ? PHOTO_BASE_SIZE : PHOTO_BASE_SIZE * aspectRatio;
   const height =
@@ -54,7 +54,7 @@ const PhotoCard = ({ url, aspectRatio, requested }: PhotoCardProps) => {
   return (
     <PhotoLoadBoundary fallback={paper}>
       <Suspense fallback={paper}>
-        <Image url={url}>
+        <Image ref={onMesh} url={url}>
           <planeGeometry args={[width, height]} />
           <Outlines thickness={0.1} color="black" />
         </Image>
@@ -65,6 +65,12 @@ const PhotoCard = ({ url, aspectRatio, requested }: PhotoCardProps) => {
 
 export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
   const photoStackRef = useRef<THREE.Group>(null);
+  const faces = useRef<(THREE.Mesh | null)[]>([]);
+  const exposed = useRef<number | null>(null);
+  useEffect(() => () => {
+    exposed.current = null;
+    window.dispatchEvent(new CustomEvent("gsme:stack", { detail: null }));
+  }, []);
   const photoRefs = useRef<(THREE.Group | null)[]>([]);
   const [photos, setPhotos] = useState<Photo[]>([]);
 
@@ -157,6 +163,14 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
   };
 
   useFrame((state, delta) => {
+    // A requested texture can still be a paper fallback. Only expose a mounted face.
+    const face = scroll.offset > 0.9 && photos.length
+      ? (faces.current[topIndex]?.visible ? topIndex : -1)
+      : null;
+    if (face !== exposed.current) {
+      exposed.current = face;
+      window.dispatchEvent(new CustomEvent("gsme:stack", { detail: face }));
+    }
     const seen = milestones.current;
     if (photos.length && !seen.ready) {
       seen.ready = true;
@@ -222,6 +236,7 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
             url={photo.url}
             aspectRatio={photo.aspectRatio}
             requested={requested.has(index)}
+            onMesh={(mesh) => { faces.current[index] = mesh; }}
           />
         </group>
       ))}

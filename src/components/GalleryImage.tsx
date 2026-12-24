@@ -62,6 +62,8 @@ export const GalleryImage = ({
         <img
           key={attempt}
           ref={image}
+          data-gsme-photo={loaded && !failed ? photo.yearFilename : undefined}
+          data-gsme-item=""
           src={smallSrc}
           srcSet={srcSet}
           sizes={`${width}px`}
