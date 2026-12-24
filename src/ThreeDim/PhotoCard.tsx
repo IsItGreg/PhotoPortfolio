@@ -1,3 +1,4 @@
+import { measure } from "../measure";
 import * as THREE from "three";
 import { Image, Outlines, useScroll } from "@react-three/drei";
 import {
@@ -89,10 +90,25 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
   const requested = useRequestedPhotos(topIndex, photos.length);
   const scroll = useScroll();
 
+  const milestones = useRef({ input: false, scrolled: false, open: false, ready: false });
+  useEffect(() => {
+    const el = scroll.el;
+    if (!el) return;
+    const input = () => { milestones.current.input = true; };
+    const wheel = (e: WheelEvent) => { if (e.deltaY > 0) input(); };
+    el.addEventListener("wheel", wheel, { passive: true });
+    el.addEventListener("touchmove", input, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      el.removeEventListener("touchmove", input);
+    };
+  }, [scroll]);
+
   const handlePhotoClick = useCallback(
-    (goBackward: boolean = false) => {
+    (goBackward: boolean = false, clicked = false) => {
       // Scroll to bottom
       if (scroll.el && scroll.offset < 1) {
+        if (scroll.offset <= 0.9) measure("demo/shortcut");
         scroll.el.scrollTo({
           top: scroll.el.scrollHeight,
           behavior: "smooth",
@@ -100,6 +116,7 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
       }
 
       if (scroll.offset > 0.9 && photos.length > 0) {
+        measure(goBackward ? "stack/previous" : clicked ? "stack/next" : "stack/keyboard");
         setTopIndex((index) =>
           wrapPhotoIndex(index + (goBackward ? -1 : 1), photos.length),
         );
@@ -140,6 +157,19 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
   };
 
   useFrame((state, delta) => {
+    const seen = milestones.current;
+    if (photos.length && !seen.ready) {
+      seen.ready = true;
+      measure("demo/ready");
+    }
+    if (seen.input && !seen.scrolled && scroll.offset > 0.05) {
+      seen.scrolled = true;
+      measure("demo/scroll");
+    }
+    if (!seen.open && photos.length && scroll.offset > 0.9) {
+      seen.open = true;
+      measure("demo/open");
+    }
     if (photoStackRef.current) {
       easing.damp3(
         photoStackRef.current.scale,
@@ -176,7 +206,7 @@ export const PhotoStack = ({ position }: { position: THREE.Vector3 }) => {
         // Consume the nearest hit before the functional index update: one
         // physical click must advance once, not once per overlapping card.
         event.stopPropagation();
-        handlePhotoClick();
+        handlePhotoClick(false, true);
       }}
       onPointerOver={(e) => {
         e.stopPropagation();

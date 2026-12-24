@@ -1,3 +1,4 @@
+import { measure } from "../measure";
 import { NavLink } from "react-router-dom";
 import Modal from "./Modal";
 import { useState } from "react";
@@ -33,7 +34,10 @@ export const Header = () => {
           ))}
           <button
             className="transition-all duration-300 ease-in-out hover:cursor-pointer hover:text-orange-400"
-            onClick={() => setAboutModalOpen(true)}
+            onClick={() => {
+              measure("gallery/about");
+              setAboutModalOpen(true);
+            }}
           >
             ABOUT
           </button>

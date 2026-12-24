@@ -1,3 +1,4 @@
+import { measure } from "../measure";
 import { createPortal, useFrame, useLoader } from "@react-three/fiber";
 import { useScroll, useTexture } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
@@ -177,6 +178,7 @@ export const Box = ({
   const scroll = useScroll();
   const handleBoxClick = () => {
     if (scroll.el && scroll.offset < 1) {
+      if (scroll.offset <= 0.9) measure("demo/shortcut");
       scroll.el.scrollTo({
         top: scroll.el.scrollHeight,
         behavior: "smooth",

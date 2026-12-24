@@ -1,3 +1,4 @@
+import { measure } from "../measure";
 import {
   RefObject,
   useCallback,
@@ -107,11 +108,14 @@ export const Images = ({ photoCards }: { photoCards: PhotoCard[] }) => {
   }, [fullscreen, photoCards]);
 
   const previous = useCallback(() => {
-    if (fullscreenIndex > 0)
+    if (fullscreenIndex > 0) {
+      measure("gallery/previous");
       setFullscreen({ photo: photoArray[fullscreenIndex - 1] });
+    }
   }, [fullscreenIndex, photoArray]);
   const next = useCallback(() => {
     if (fullscreenIndex >= 0 && fullscreenIndex < photoArray.length - 1) {
+      measure("gallery/next");
       setFullscreen({ photo: photoArray[fullscreenIndex + 1] });
     }
   }, [fullscreenIndex, photoArray]);
@@ -143,7 +147,10 @@ export const Images = ({ photoCards }: { photoCards: PhotoCard[] }) => {
           photoCard={photoCard}
           first={index === 0}
           scrollRoot={scrollRef}
-          setFullscreen={(photo, preview) => setFullscreen({ photo, preview })}
+          setFullscreen={(photo, preview) => {
+            measure("gallery/enlarge");
+            setFullscreen({ photo, preview });
+          }}
         />
       ))}
     </div>
