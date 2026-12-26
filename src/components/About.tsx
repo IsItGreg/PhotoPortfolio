@@ -20,7 +20,12 @@ const About = () => {
         </a>
         .
       </p>
-      <p className="text-right">-Greg</p>
+      <p className="flex items-baseline justify-between">
+        <a href="/privacy/" className="text-base text-orange-800 underline">
+          Privacy
+        </a>
+        <span>-Greg</span>
+      </p>
     </div>
   );
 };

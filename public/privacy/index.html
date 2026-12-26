@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy · photo.gsme.dev</title>
+  <style>
+    :root{color-scheme:light dark;--ink:#192b32;--paper:#fafbf9;--muted:#4f6269;--accent:#006c71;--line:#cedad9}
+    @media(prefers-color-scheme:dark){:root{--ink:#edf3f6;--paper:#121c21;--muted:#b3c6ce;--accent:#7eddd2;--line:#384a50}}
+    body{margin:auto;padding:clamp(1.25rem,5vw,4rem) 1.25rem 4rem;max-width:39rem;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+    a{color:var(--accent);text-underline-offset:.2em}
+    h1,h2{line-height:1.15;letter-spacing:-.035em;margin:2rem 0 .75rem}
+    h1{font-size:clamp(2.25rem,7vw,3.25rem)}
+    h2{font-size:1.35rem}
+    p{margin:.7rem 0}
+    section{margin-top:1.5rem;padding:1.25rem 0;border-block:1px solid var(--line)}
+    section h2{margin-top:0}
+    small,footer{color:var(--muted);font-size:.9rem}
+    footer{margin-top:2rem}
+    .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+    button{font:600 .92rem/1.35 system-ui,sans-serif;background:transparent;border:1px solid var(--line);border-radius:.5rem;padding:.7rem .9rem;cursor:pointer;color:inherit;min-height:44px}
+    button:first-child{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+    button:hover{border-color:var(--accent);text-decoration:underline}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    [role=status]{font-weight:600;color:var(--accent)}
+  </style>
+  <script defer src="/gsme.js?v=2" data-collector="https://gsme-collector.gsmelkov.workers.dev"></script>
+</head>
+<body>
+  <a href="/">← photo.gsme.dev</a>
+  <main>
+    <h1>Privacy</h1>
+    <p>I use my own analytics to understand how people use photo.gsme.dev. I don’t sell your data or share it for targeted ads. Global Privacy Control (GPC) leaves these first-party analytics enabled. You can switch them off below.</p>
+    <section aria-labelledby="choices">
+      <h2 id="choices">Your choices on this site</h2>
+      <p role="status" data-gsme-status>Controls require JavaScript and the site script to load.</p>
+      <p>These settings apply to this browser on photo.gsme.dev. To erase past visits, choose deletion before opting out or clearing site data. Once the browser ID is gone, I can’t find that history.</p>
+      <div class="actions">
+        <button type="button" data-gsme-control="off">Opt out</button>
+        <button type="button" data-gsme-control="forget">Delete my history and opt out</button>
+        <button type="button" data-gsme-control="on">Allow if eligible</button>
+      </div>
+      <small>Opting out clears the ID and saves your choice in local storage and a site-only cookie. The server needs the cookie to skip future counts. My analytics skip this settings page.</small>
+    </section>
+    <h2>What I measure</h2>
+    <p>I measure visits that Cloudflare locates in one of the 50 US states. A random browser ID lasts up to 90 days on this site. My private dashboard uses a derived ID to group visits, actions, times, referral categories and estimates of city, state, metro area, time zone and network provider and number. My analytics database excludes IP addresses and full referring URLs.</p>
+    <p>I measure whether the 3D scene loads, scrolling and reaching the stack, photo changes, gallery visits and full-screen photo opens. I count distinct photos visible for about a second per section per page, without sending their names or URLs.</p>
+    <p>I estimate time in each section while the tab is visible, up to five minutes without input. The 30 seconds after an interaction count as active time. I save totals without keystrokes, pointer positions or recordings.</p>
+    <h2>Server counts and retention</h2>
+    <p>I also count eligible homepage requests by day, city, state and referral category, even without JavaScript. These totals have no browser ID, so I can’t remove an individual request from them.</p>
+    <p>I clear analytics after 90 days at the next daily cleanup. Cloudflare processes requests, keeps database recovery history and may run separate performance measurements outside these controls. GitHub Pages logs IP addresses for security.</p>
+  </main>
+  <footer>Questions? <a href="mailto:hello@gsme.dev">Email Greg</a></footer>
+</body>
+</html>
